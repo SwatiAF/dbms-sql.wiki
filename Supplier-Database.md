@@ -38,3 +38,18 @@ having c.cost > avg (c.cost) IN
 	from parts p, catalog c
 	where c.pid = p.pid and c.pid = '301');
 ```
+
+```
+/*Error*/
+select p.pname
+from parts p, catalog c, suppliers s
+where s.sid = c.sid and p.pid = c.pid
+group by s.sname
+having c.cost > 
+	(select avg(c.cost)
+	from parts p, catalog c 
+    where p.pid = c.pid
+		(select p.pname 
+		from parts p
+		where c.pid = p.pid and c.pid = '20005'));
+```
