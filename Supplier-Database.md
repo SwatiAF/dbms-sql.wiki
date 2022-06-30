@@ -10,3 +10,31 @@ where sid IN
 		from parts
 		where color='red'));
 ```
+
+```
+select  s.sid
+from parts p, catalog c, supplier s
+where c.sid = s.sid and p.pid = c.pid
+group by (cost)
+having
+ 
+select avg(cost)
+from parts p, catalog c, supplier s
+where s.sid = c.sid and p.pid = c.pid
+group by s.sname
+having cost > avg(
+select c.cost
+from parts p, catalog c
+where c.pid = p.pid and c.pid = '301');
+
+
+
+select p.pname
+from parts p, catalog c, supplier s
+where s.sid = c.sid and p.pid = c.pid
+group by s.sname 
+having c.cost > avg (c.cost) IN 
+	(select c.cost
+	from parts p, catalog c
+	where c.pid = p.pid and c.pid = '301');
+```
